@@ -7,18 +7,61 @@
   },{threshold:.12});
   els.forEach(function(e){ io.observe(e); });
 })();
-// 3D tilt on cards (fine pointers only)
+// 3D tilt on cards (fine pointers only, rAF-throttled for smoothness)
 (function(){
   if(!window.matchMedia('(pointer:fine)').matches) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.tilt').forEach(function(card){
+    var raf = null, lastEv = null;
     card.addEventListener('pointermove', function(ev){
-      var r = card.getBoundingClientRect();
-      var x = (ev.clientX - r.left) / r.width - .5;
-      var y = (ev.clientY - r.top) / r.height - .5;
-      card.style.transform = 'perspective(900px) rotateX(' + (-y*9).toFixed(2) + 'deg) rotateY(' + (x*11).toFixed(2) + 'deg) translateY(-4px)';
+      lastEv = ev;
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = card.getBoundingClientRect();
+        var x = (lastEv.clientX - r.left) / r.width - .5;
+        var y = (lastEv.clientY - r.top) / r.height - .5;
+        card.style.transform = 'perspective(900px) rotateX(' + (-y*9).toFixed(2) + 'deg) rotateY(' + (x*11).toFixed(2) + 'deg) translateY(-4px)';
+      });
     });
-    card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+    card.addEventListener('pointerleave', function(){
+      if(raf){ cancelAnimationFrame(raf); raf = null; }
+      card.style.transform = '';
+    });
+  });
+})();
+// Orbit: pause when off-screen (saves battery, zero scroll lag) + gentle pointer parallax
+(function(){
+  var wraps = document.querySelectorAll('.orbit-wrap');
+  if(!wraps.length) return;
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var orb = en.target.querySelector('.orbit');
+        if(orb) orb.classList.toggle('paused', !en.isIntersecting);
+      });
+    },{threshold:.05});
+    wraps.forEach(function(w){ io.observe(w); });
+  }
+  if(!window.matchMedia('(pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wraps.forEach(function(wrap){
+    var raf = null, lastEv = null;
+    wrap.addEventListener('pointermove', function(ev){
+      lastEv = ev;
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = wrap.getBoundingClientRect();
+        var x = (lastEv.clientX - r.left) / r.width - .5;
+        var y = (lastEv.clientY - r.top) / r.height - .5;
+        wrap.style.transform = 'rotateX(' + (-y*7).toFixed(2) + 'deg) rotateY(' + (x*9).toFixed(2) + 'deg)';
+      });
+    });
+    wrap.addEventListener('pointerleave', function(){
+      if(raf){ cancelAnimationFrame(raf); raf = null; }
+      wrap.style.transform = '';
+    });
   });
 })();
 
@@ -26,7 +69,7 @@
 (function(){
   var SB_URL = 'https://tkwutieefhwrspbjjmlw.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrd3V0aWVlZmh3cnNwYmpqbWx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyODEyMTksImV4cCI6MjEwOTg1NzIxOX0.oCQ8dUowF9Bs9-Tsg3UXXwxlIDURJs8wvwPK0EcVeCg';
-  var sending = false;
+  var sending = false, cache = null;
 
   var tab = document.createElement('button');
   tab.className = 'chat-tab'; tab.type = 'button'; tab.textContent = 'COMMUNITY CHAT';
@@ -84,26 +127,37 @@
     var e = document.createElement('div'); e.className = 'chat-empty'; e.textContent = text;
     list.appendChild(e);
   }
-  function load(){
-    setEmpty('Loading messages…');
-    fetch(SB_URL + '/rest/v1/community_messages?select=name,message,created_at&order=created_at.desc&limit=50', {
+  function fetchRows(){
+    return fetch(SB_URL + '/rest/v1/community_messages?select=name,message,created_at&order=created_at.desc&limit=50', {
       headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
     }).then(function(r){
       if(!r.ok) throw new Error('load failed');
       return r.json();
     }).then(function(rows){
-      if(!rows.length){ setEmpty('No messages yet. Be the first — drop your idea!'); return; }
-      list.innerHTML = '';
-      rows.reverse().forEach(function(m){ list.appendChild(renderMsg(m)); });
-      list.scrollTop = list.scrollHeight;
-    }).catch(function(){
-      setEmpty('Could not load messages. Check your connection, then close and reopen the hall.');
+      rows.reverse();
+      cache = rows;
+      return rows;
+    });
+  }
+  function renderRows(rows){
+    if(!rows.length){ setEmpty('No messages yet. Be the first — drop your idea!'); return; }
+    list.innerHTML = '';
+    rows.forEach(function(m){ list.appendChild(renderMsg(m)); });
+    list.scrollTop = list.scrollHeight;
+  }
+  function load(){
+    if(!cache) setEmpty('Loading messages…');
+    fetchRows().then(renderRows).catch(function(){
+      if(!cache) setEmpty('Could not load messages. Check your connection, then close and reopen the hall.');
     });
   }
   function open(){
     panel.classList.add('open'); backdrop.classList.add('open');
+    if(cache) renderRows(cache);
     load();
   }
+  // Prefetch quietly so the hall opens instantly with messages already there
+  setTimeout(function(){ fetchRows().catch(function(){}); }, 1200);
   function close(){
     panel.classList.remove('open'); backdrop.classList.remove('open');
   }
@@ -133,6 +187,7 @@
       msgIn.value = ''; count.textContent = '0 / 500';
       note.textContent = 'Messages are public. Be kind — spam and abuse are removed.';
       if(rows && rows[0]){
+        if(cache) cache.push(rows[0]);
         var empty = list.querySelector('.chat-empty'); if(empty) empty.remove();
         list.appendChild(renderMsg(rows[0]));
         list.scrollTop = list.scrollHeight;

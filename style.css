@@ -75,10 +75,18 @@ h1{
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto 6px;max-width:420px}
 
 /* 3D orbit */
-.orbit-wrap{perspective:1000px;display:flex;justify-content:center;padding:10px 0 4px;transition:transform .35s ease-out}
-.orbit{position:relative;width:min(280px,72vw);aspect-ratio:1;transform-style:preserve-3d}
+.orbit-wrap{perspective:1000px;display:flex;justify-content:center;padding:10px 0 4px;transition:transform .35s ease-out;position:relative}
+.orbit-wrap::before{
+  content:"";position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;pointer-events:none;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(232,200,119,.34) 0%, rgba(201,162,75,.12) 40%, transparent 66%);
+  animation:orbPulse 5s ease-in-out infinite;
+}
+.orbit-wrap:has(.orbit.paused)::before{animation-play-state:paused}
+@keyframes orbPulse{0%,100%{opacity:.8}50%{opacity:1}}
+.orbit{position:relative;z-index:1;width:min(280px,72vw);aspect-ratio:1;transform-style:preserve-3d}
 .orbit.small{width:min(200px,55vw)}
-.orbit.paused .ring,.orbit.paused .orb::before{animation-play-state:paused}
+.orbit.paused .ring{animation-play-state:paused}
 .orb{
   position:absolute;inset:32%;border-radius:50%;
   background:radial-gradient(circle at 35% 30%, #f7e7bb, var(--gold2) 45%, var(--gold) 70%, #7a5f27 100%);
@@ -86,14 +94,6 @@ h1{
   display:flex;align-items:center;justify-content:center;
   font-family:Georgia,serif;font-size:56px;font-weight:bold;color:#241a05;
 }
-.orb::before{
-  content:"";position:absolute;inset:-60%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle, rgba(232,200,119,.45) 0%, rgba(201,162,75,.14) 42%, transparent 68%);
-  transform:translateZ(-2px);
-  animation:orbPulse 5s ease-in-out infinite;
-  will-change:transform,opacity;
-}
-@keyframes orbPulse{0%,100%{transform:translateZ(-2px) scale(1);opacity:.85}50%{transform:translateZ(-2px) scale(1.07);opacity:1}}
 .ring{position:absolute;inset:0;border:2px solid rgba(201,162,75,.75);border-radius:50%;transform-style:preserve-3d;will-change:transform}
 .ring.r1{animation:spinA 16s linear infinite}
 .ring.r2{inset:9%;border-color:rgba(232,200,119,.5);animation:spinB 22s linear infinite reverse}
@@ -213,7 +213,7 @@ footer a:hover{color:var(--gold2)}
   section{padding:60px 0 10px}
 }
 @media (prefers-reduced-motion: reduce){
-  .ring,.reveal{animation:none!important;transition:none!important}
+  .ring,.reveal,.orbit-wrap::before{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }

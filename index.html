@@ -5,196 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YUG — Welcome to the Universe</title>
 <meta name="description" content="Yug Universe — everything in one place. YugKart, YugLab, Yug AI, websites, chatbots and more.">
-<style>
-  :root{
-    --bg:#0b0b0f; --panel:#14141b; --panel2:#1a1a23;
-    --gold:#c9a24b; --gold2:#e8c877; --gold-dim:#78602d;
-    --text:#f5f2eb; --muted:#aaa8a0; --line:#2c2a24;
-    --radius:16px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(900px 500px at 80% -10%, rgba(201,162,75,.14), transparent 60%),
-      radial-gradient(700px 500px at 10% 10%, rgba(201,162,75,.08), transparent 60%),
-      var(--bg);
-    color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-    min-height:100vh;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 22%, #e8c877 50%, transparent 51%),
-      radial-gradient(1px 1px at 32% 68%, #f5f2eb 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 54% 14%, #e8c877 50%, transparent 51%),
-      radial-gradient(1px 1px at 71% 42%, #f5f2eb 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 86% 76%, #e8c877 50%, transparent 51%),
-      radial-gradient(1px 1px at 44% 88%, #f5f2eb 50%, transparent 51%),
-      radial-gradient(1px 1px at 92% 30%, #f5f2eb 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 6% 54%, #e8c877 50%, transparent 51%);
-  }
-  .serif{font-family:Georgia,'Times New Roman',serif}
-  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-
-  /* ---------- Nav ---------- */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(11,11,15,.82);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-  .logo{font-family:Georgia,serif;font-size:24px;font-weight:bold;letter-spacing:6px;color:var(--gold);text-decoration:none}
-  .nav-links{display:none;gap:26px}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:1px}
-  .nav-links a:hover{color:var(--gold2)}
-  .btn{
-    display:inline-block;text-decoration:none;font-weight:bold;border-radius:999px;
-    padding:12px 22px;font-size:15px;transition:transform .2s, box-shadow .2s, border-color .2s;
-  }
-  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141005;box-shadow:0 8px 24px rgba(201,162,75,.35)}
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,75,.45)}
-  .btn-ghost{border:1px solid var(--gold-dim);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
-  .btn-sm{padding:9px 16px;font-size:14px}
-
-  /* ---------- Hero ---------- */
-  .hero{padding:56px 0 40px;text-align:center}
-  .hero-grid{display:grid;gap:36px;align-items:center}
-  .kicker{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:14px}
-  h1{
-    font-family:Georgia,serif;font-weight:bold;line-height:.95;
-    font-size:clamp(64px,17vw,150px);letter-spacing:.08em;
-    background:linear-gradient(180deg,#f3dfae 0%,var(--gold2) 35%,var(--gold) 60%,#8a6d2f 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    text-shadow:0 2px 0 rgba(0,0,0,.0);
-    filter:drop-shadow(0 3px 0 rgba(120,96,45,.55)) drop-shadow(0 10px 22px rgba(201,162,75,.25));
-  }
-  .tag{color:var(--muted);letter-spacing:5px;font-size:13px;margin:16px 0 8px}
-  .welcome{font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,4.5vw,28px);margin:8px 0 18px}
-  .hero-sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:520px;margin:0 auto 26px}
-  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-  /* 3D orbit */
-  .orbit-wrap{perspective:1000px;display:flex;justify-content:center;padding:10px 0 4px}
-  .orbit{position:relative;width:min(280px,72vw);aspect-ratio:1;transform-style:preserve-3d}
-  .orb{
-    position:absolute;inset:32%;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #f7e7bb, var(--gold2) 45%, var(--gold) 70%, #7a5f27 100%);
-    box-shadow:inset -12px -14px 30px rgba(0,0,0,.35);
-    display:flex;align-items:center;justify-content:center;
-    font-family:Georgia,serif;font-size:56px;font-weight:bold;color:#241a05;
-  }
-  .orb::before{
-    content:"";position:absolute;inset:-45%;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle, rgba(232,200,119,.5) 0%, rgba(201,162,75,.16) 45%, transparent 70%);
-    filter:blur(8px);transform:translateZ(-2px);
-  }
-  .ring{position:absolute;inset:0;border:2px solid rgba(201,162,75,.75);border-radius:50%;transform-style:preserve-3d}
-  .ring.r1{animation:spinA 16s linear infinite}
-  .ring.r2{inset:9%;border-color:rgba(232,200,119,.5);animation:spinB 22s linear infinite reverse}
-  .ring.r3{inset:-4%;border-color:rgba(201,162,75,.28);animation:spinC 30s linear infinite}
-  .sat{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 14px rgba(232,200,119,.9)}
-  .r1 .sat{top:-6px;left:50%}
-  .r2 .sat{bottom:-5px;left:20%}
-  @keyframes spinA{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
-  @keyframes spinB{from{transform:rotateX(72deg) rotateY(24deg) rotateZ(0)}to{transform:rotateX(72deg) rotateY(24deg) rotateZ(360deg)}}
-  @keyframes spinC{from{transform:rotateX(80deg) rotateY(-18deg) rotateZ(0)}to{transform:rotateX(80deg) rotateY(-18deg) rotateZ(360deg)}}
-
-  /* ---------- Sections ---------- */
-  section{padding:44px 0 8px}
-  .sect-head{text-align:center;margin-bottom:26px}
-  .sect-title{color:var(--gold);letter-spacing:5px;font-size:13px;margin-bottom:8px}
-  .sect-sub{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px)}
-  .grid{display:grid;gap:16px}
-  .g-brands{grid-template-columns:1fr}
-  .g-services{grid-template-columns:1fr}
-  .g-contact{grid-template-columns:1fr}
-
-  .card3d{
-    display:block;text-decoration:none;color:var(--text);
-    background:linear-gradient(160deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px 24px;position:relative;overflow:hidden;
-    transform-style:preserve-3d;will-change:transform;
-    box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(245,242,235,.06);
-    transition:border-color .25s, box-shadow .25s;
-  }
-  .card3d::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 30%,rgba(232,200,119,.10) 48%,transparent 62%);
-    transform:translateX(-120%);transition:transform .7s ease;
-  }
-  .card3d:hover{border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.55), 0 0 0 1px rgba(201,162,75,.25)}
-  .card3d:hover::after{transform:translateX(120%)}
-  .c-name{font-family:Georgia,serif;font-size:26px;font-weight:bold}
-  .c-desc{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:8px}
-  .c-url{color:var(--gold);font-size:15px;font-weight:bold;margin-top:12px}
-  .c-arrow{position:absolute;top:20px;right:22px;color:var(--gold);font-size:20px;transform:translateZ(30px)}
-  .svc .c-name{color:var(--gold2);font-size:22px}
-  .avail{
-    text-align:center;font-family:Georgia,serif;font-style:italic;
-    font-size:clamp(18px,4vw,23px);margin:26px 0 6px;color:var(--text);
-  }
-  .avail b{color:var(--gold2);font-style:normal}
-  .soon-card{opacity:.75;text-align:center;cursor:default}
-  .soon-card:hover{border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-  .soon-card:hover::after{transform:translateX(-120%)}
-  .contact-card{text-align:center;padding:32px 24px}
-  .contact-card .c-name{font-size:28px}
-  .contact-card .c-url{font-size:17px}
-
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(26px) rotateX(5deg);transition:opacity .7s ease, transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  footer{
-    margin-top:56px;border-top:1px solid var(--line);
-    padding:30px 0 40px;text-align:center;color:#6d6b63;font-size:12.5px;letter-spacing:2px;
-  }
-  footer .f-links{margin:14px 0;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
-  footer a{color:var(--muted);text-decoration:none;letter-spacing:1px}
-  footer a:hover{color:var(--gold2)}
-  .f-host{margin-top:10px;letter-spacing:1px;color:#8a887f}
-
-  /* ---------- Tablet ---------- */
-  @media (min-width:640px){
-    .nav-links{display:flex}
-    .g-brands{grid-template-columns:repeat(3,1fr)}
-    .g-services{grid-template-columns:repeat(2,1fr)}
-    .g-contact{grid-template-columns:repeat(2,1fr)}
-    .hero{padding:70px 0 48px}
-  }
-  /* ---------- Desktop ---------- */
-  @media (min-width:1024px){
-    .hero{padding:90px 0 60px;text-align:left}
-    .hero-grid{grid-template-columns:1.1fr .9fr}
-    .hero-sub{margin:0 0 30px}
-    .cta-row{justify-content:flex-start}
-    .orbit{width:min(360px,30vw)}
-    .g-services{grid-template-columns:repeat(4,1fr)}
-    .card3d{padding:30px 26px}
-    section{padding:60px 0 10px}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .ring,.reveal{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    html{scroll-behavior:auto}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top">YUG</a>
+    <a class="logo" href="index.html">YUG</a>
     <nav class="nav-links">
-      <a href="#brands">Brands</a>
-      <a href="#services">What We Do</a>
-      <a href="#channels">Channels</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="yugai.html">Yug AI</a>
+      <a href="yugkart.html">YugKart</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <a class="btn btn-gold btn-sm" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20have%20a%20question.">Chat on WhatsApp</a>
   </div>
@@ -262,28 +85,49 @@
       <div class="sect-sub">Build. Automate. Grow.</div>
     </div>
     <div class="grid g-services">
-      <a class="card3d svc tilt reveal" href="https://yuglab.online">
+      <div class="card3d svc tilt reveal">
+        <a class="stretch" href="yugai.html" aria-label="Yug AI"></a>
         <span class="c-arrow">↗</span>
         <div class="c-name">Yug AI</div>
         <div class="c-desc">Our own AI, powering everything we build. Bring Yug AI to your business.</div>
-      </a>
-      <a class="card3d svc tilt reveal" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20a%20website%20for%20my%20business.">
+        <a class="mini-link" href="https://yuglab.online">Get Yug AI on YugLab →</a>
+      </div>
+      <div class="card3d svc tilt reveal">
+        <a class="stretch" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20a%20website%20for%20my%20business." aria-label="Websites"></a>
         <span class="c-arrow">↗</span>
         <div class="c-name">Websites</div>
         <div class="c-desc">A complete website for your business, ready in days.</div>
-      </a>
-      <a class="card3d svc tilt reveal" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20a%20chatbot%20for%20my%20business.">
+        <a class="mini-link" href="https://yuglab.online">Check cost on YugLab →</a>
+      </div>
+      <div class="card3d svc tilt reveal">
+        <a class="stretch" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20a%20chatbot%20for%20my%20business." aria-label="Chatbots and Bots"></a>
         <span class="c-arrow">↗</span>
         <div class="c-name">Chatbots &amp; Bots</div>
         <div class="c-desc">WhatsApp bots, Telegram bots and AI chatbots that answer your customers for you.</div>
-      </a>
-      <a class="card3d svc tilt reveal" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20to%20learn%20how%20to%20build%20websites%20and%20bots.">
+        <a class="mini-link" href="https://yuglab.online">Check on YugLab →</a>
+      </div>
+      <div class="card3d svc tilt reveal">
+        <a class="stretch" href="https://wa.me/918761977477?text=Hi%20Yug%20Universe%2C%20I%20want%20to%20learn%20how%20to%20build%20websites%20and%20bots." aria-label="Learn to Build"></a>
         <span class="c-arrow">↗</span>
         <div class="c-name">Learn to Build</div>
         <div class="c-desc">Learn how to build all of this yourself, step by step.</div>
-      </a>
+        <a class="mini-link" href="about.html">See how we work →</a>
+      </div>
     </div>
     <div class="avail reveal">Everything is <b>available now</b>.</div>
+  </section>
+
+  <!-- YUGKART SPOTLIGHT -->
+  <section id="yugkart-spotlight">
+    <div class="spotlight reveal">
+      <div class="sect-title">SPOTLIGHT</div>
+      <div class="c-name">YugKart — Wear the Universe</div>
+      <div class="c-desc">Tees, hoodies and mugs with designs made to stand out. Free shipping across India, dispatch in 2–3 days.</div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://yugkart.store">Shop on YugKart</a>
+        <a class="btn btn-ghost" href="yugkart.html">About YugKart</a>
+      </div>
+    </div>
   </section>
 
   <!-- CHANNELS -->
@@ -324,40 +168,17 @@
   <div class="wrap">
     <div>YUG UNIVERSE — EVERYTHING IN ONE PLACE</div>
     <div class="f-links">
-      <a href="#brands">Brands</a>
-      <a href="#services">What We Do</a>
-      <a href="#contact">Contact</a>
-      <a href="https://yugkart.store">YugKart</a>
-      <a href="https://yuglab.online">YugLab</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="yugai.html">Yug AI</a>
+      <a href="yugkart.html">YugKart</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
     <div class="f-host">Yug Universe — by Kaushik Suman</div>
   </div>
 </footer>
 
-<script>
-  // Scroll reveal
-  (function(){
-    var els = document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
-    },{threshold:.12});
-    els.forEach(function(e){ io.observe(e); });
-  })();
-  // 3D tilt on cards (fine pointers only)
-  (function(){
-    if(!window.matchMedia('(pointer:fine)').matches) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.tilt').forEach(function(card){
-      card.addEventListener('pointermove', function(ev){
-        var r = card.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - .5;
-        var y = (ev.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(900px) rotateX(' + (-y*9).toFixed(2) + 'deg) rotateY(' + (x*11).toFixed(2) + 'deg) translateY(-4px)';
-      });
-      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
-    });
-  })();
-</script>
+<script src="script.js"></script>
 </body>
 </html>

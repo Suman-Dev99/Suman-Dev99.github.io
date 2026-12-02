@@ -162,10 +162,11 @@
     if(location.hash === '#community') history.replaceState(null, '', location.pathname + location.search);
   }
   // Direct link: /#community opens the hall straight away
-  if(location.hash === '#community'){ setTimeout(open, 60); }
-  window.addEventListener('hashchange', function(){
-    if(location.hash === '#community') open();
-  });
+  function openIfHash(){ if(location.hash === '#community') open(); }
+  setTimeout(openIfHash, 60);
+  window.addEventListener('load', openIfHash);
+  window.addEventListener('pageshow', openIfHash);
+  window.addEventListener('hashchange', openIfHash);
   tab.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
   backdrop.addEventListener('click', close);

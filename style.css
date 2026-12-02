@@ -71,7 +71,7 @@ h1{
 /* inner page hero */
 .page-hero{padding:54px 0 10px;text-align:center}
 .page-hero h1{font-size:clamp(40px,9vw,72px)}
-.page-hero .hero-sub{margin-bottom:10px}
+.page-hero .hero-sub{margin-left:auto;margin-right:auto;margin-bottom:10px}
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto 6px;max-width:420px}
 
 /* 3D orbit */
@@ -86,9 +86,9 @@ h1{
   font-family:Georgia,serif;font-size:56px;font-weight:bold;color:#241a05;
 }
 .orb::before{
-  content:"";position:absolute;inset:-45%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle, rgba(232,200,119,.5) 0%, rgba(201,162,75,.16) 45%, transparent 70%);
-  filter:blur(8px);transform:translateZ(-2px);
+  content:"";position:absolute;inset:-60%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(232,200,119,.45) 0%, rgba(201,162,75,.14) 42%, transparent 68%);
+  transform:translateZ(-2px);
 }
 .ring{position:absolute;inset:0;border:2px solid rgba(201,162,75,.75);border-radius:50%;transform-style:preserve-3d}
 .ring.r1{animation:spinA 16s linear infinite}
@@ -181,7 +181,7 @@ footer{
   margin-top:56px;border-top:1px solid var(--line);
   padding:30px 0 40px;text-align:center;color:#6d6b63;font-size:12.5px;letter-spacing:2px;
 }
-footer .f-links{margin:14px 0;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+footer .f-links{margin:14px 0;display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none;letter-spacing:1px}
 footer a:hover{color:var(--gold2)}
 .f-host{margin-top:10px;letter-spacing:1px;color:#8a887f}
@@ -199,7 +199,7 @@ footer a:hover{color:var(--gold2)}
 @media (min-width:1024px){
   .hero{padding:90px 0 60px;text-align:left}
   .hero-grid{grid-template-columns:1.1fr .9fr}
-  .hero-sub{margin:0 0 30px}
+  .hero .hero-sub{margin:0 0 30px}
   .cta-row{justify-content:flex-start}
   .orbit{width:min(360px,30vw)}
   .g-services{grid-template-columns:repeat(4,1fr)}
